@@ -11,6 +11,11 @@
 
 扫码或[点击链接加入群聊](https://qm.qq.com/q/ccMOQAFzTG) ↗
 
+### Telegram 群 & 项目合集
+
+- 💬 **TG 群聊**（交流用法、反馈 Bug、获取更新）：https://t.me/yspojia ↗
+- 🐙 **全部开源项目**：https://github.com/yushang657?tab=repositories ↗
+
 ## 这是什么
 
 本目录只包含载荷（`ysn-workbuddy.md`），安装与回滚由 ys-pojia 注入器完成。
