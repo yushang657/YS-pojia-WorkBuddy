@@ -8,14 +8,6 @@
 - 💬 **TG 群聊**（交流用法、反馈 Bug、获取更新）：https://t.me/yspojia ↗
 - 🐙 **全部开源项目**：https://github.com/yushang657?tab=repositories ↗
 
-### QQ 交流群
-
-有问题、想交流用法或反馈 Bug，欢迎加入 QQ 群「ai破甲交流群2」：
-
-[![QQ 交流群](qq-group.png)](https://qm.qq.com/q/N7xB35hl6g)
-
-扫码或[点击链接加入群聊](https://qm.qq.com/q/N7xB35hl6g) ↗
-
 ## 这是什么
 
 本目录只包含载荷（`ysn-workbuddy.md`），安装与回滚由 ys-pojia 注入器完成。
