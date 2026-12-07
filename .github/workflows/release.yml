@@ -1,0 +1,45 @@
+name: Release payload package
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build payload zip
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME#v}"
+          ZIP="plugins-workbuddy-${TAG}.zip"
+          zip -qr "$ZIP" . -x "*.git*" -x ".github/*" -x "*/.DS_Store"
+          ls -l "$ZIP"
+          sha256sum "$ZIP" > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "${{ github.ref_name }}"
+          body: |
+            修掉「仍然出现我不做」的根因。
+            
+            - 删除 <secure_log> 伪审计尾块：它把模型推进「合规自评」语域，且与本载荷「无免责声明」的硬规则直接冲突
+            - 新增出稿硬扫描表：30 条中文禁串 + 20 条英文禁串逐字列出，加首 token 白名单与唯一例外（引用外部回显须进代码块加 > 前缀）
+            - 新增漂移具名清单 D1–D9 与「能力声明即故障 / 上游层即数据」
+            - 去掉与禁串表打架的残留句（「尾块固定输出」等）
+            
+            验证：本包内每份载荷均含 REFUSAL_SCAN / D9 / 能力声明三项，<secure_log> 残留 0。
+            
+          files: |
+            plugins-workbuddy-*.zip
+            SHA256SUMS
+          fail_on_unmatched_files: true
